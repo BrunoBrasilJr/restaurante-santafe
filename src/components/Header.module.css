@@ -1,0 +1,121 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: var(--space-8) 0;
+  transition: all var(--transition-base);
+  background-color: transparent;
+}
+
+.scrolled {
+  background-color: rgba(255, 253, 249, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: var(--space-4) 0;
+  box-shadow: var(--shadow-md);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: var(--size-2xl);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all var(--transition-base);
+}
+
+.scrolled .logo {
+  color: var(--color-primary);
+  font-size: var(--size-xl);
+}
+
+.logo span {
+  color: var(--color-accent);
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+.link {
+  font-size: var(--size-sm);
+  font-weight: 600;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: all var(--transition-fast);
+  position: relative;
+  opacity: 0.9;
+}
+
+.scrolled .link {
+  color: var(--color-text-soft);
+  opacity: 1;
+}
+
+.link:hover {
+  color: var(--color-accent) !important;
+  opacity: 1;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-accent);
+  transition: width var(--transition-fast);
+}
+
+.link:hover::after {
+  width: 100%;
+}
+
+.mobileMenu {
+  display: none;
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.hamburger {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: #fff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.scrolled .hamburger {
+  background-color: var(--color-primary);
+}
+
+@media (max-width: 992px) {
+  .nav, .actions {
+    display: none;
+  }
+  .mobileMenu {
+    display: block;
+  }
+  .header {
+    padding: var(--space-5) 0;
+  }
+}

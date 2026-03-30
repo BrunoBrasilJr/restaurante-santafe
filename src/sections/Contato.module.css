@@ -1,0 +1,167 @@
+.section {
+  padding: var(--space-32) 0;
+  background-color: var(--color-bg-section);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--space-20);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-12);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.unitCard {
+  background-color: #ffffff;
+  padding: var(--space-12);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: 0 10px 40px rgba(44, 32, 22, 0.04);
+  transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.unitCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(44, 32, 22, 0.1);
+  border-color: var(--color-primary);
+}
+
+.cardHeader {
+  margin-bottom: var(--space-8);
+  text-align: left;
+}
+
+.badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  background-color: var(--color-bg-alt);
+  color: var(--color-primary);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  border-radius: 4px;
+  margin-bottom: var(--space-4);
+}
+
+.unitName {
+  font-family: var(--font-heading);
+  font-size: var(--size-2xl);
+  color: var(--color-text);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: var(--space-1);
+}
+
+.unitSub {
+  font-size: var(--size-sm);
+  color: var(--color-text-soft);
+  font-weight: 500;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+  flex-grow: 1;
+}
+
+.addressBox {
+  display: flex;
+  gap: var(--space-4);
+  color: var(--color-text-soft);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.addressBox svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.addressText p {
+  font-size: var(--size-sm);
+  line-height: 1.6;
+}
+
+.mapHint {
+  font-size: var(--size-xs);
+  font-weight: 700;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-top: var(--space-1);
+}
+
+.scheduleBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--size-sm);
+  color: var(--color-text-muted);
+  background-color: var(--color-bg);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  width: fit-content;
+}
+
+.scheduleBox svg {
+  opacity: 0.6;
+}
+
+.actions {
+  margin-top: auto;
+}
+
+.whatsappBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: var(--size-base);
+  transition: all var(--transition-base);
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+}
+
+.whatsappBtn:hover {
+  background-color: var(--color-primary-dark);
+  transform: scale(1.02);
+  box-shadow: var(--shadow-premium);
+}
+
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: 1fr;
+    max-width: 550px;
+    gap: var(--space-8);
+  }
+  .unitCard {
+    padding: var(--space-10);
+  }
+}
+
+@media (max-width: 576px) {
+  .unitName {
+    font-size: var(--size-xl);
+  }
+}

@@ -1,0 +1,128 @@
+.cta {
+  padding: var(--space-32) 0;
+  background-color: var(--color-bg-dark);
+  /* Referência ao novo arquivo na pasta public com o overlay de legibilidade */
+  background-image: linear-gradient(rgba(30, 24, 16, 0.8), rgba(30, 24, 16, 0.8)), url('/salaosantafe.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  text-align: center;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.iconWrapper {
+  color: var(--color-accent);
+  margin-bottom: var(--space-8);
+  opacity: 0.8;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(var(--size-2xl), 5vw, var(--size-4xl));
+  color: var(--color-text-inverse);
+  line-height: 1.1;
+  margin-bottom: var(--space-6);
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: var(--size-lg);
+  color: rgba(250, 248, 245, 0.8);
+  margin-bottom: var(--space-12);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  padding: var(--space-4) var(--space-10);
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: var(--size-base);
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+}
+
+.btnPrimary:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--shadow-premium);
+}
+
+.icon {
+  transition: transform var(--transition-fast);
+}
+
+.btnPrimary:hover .icon {
+  transform: translateX(4px);
+}
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: var(--size-base);
+  text-decoration: none;
+  padding: var(--space-2) 0;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.btnSecondary::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-accent);
+  transform: scaleX(0.3);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+  opacity: 0.8;
+}
+
+.btnSecondary:hover {
+  color: var(--color-accent);
+}
+
+.btnSecondary:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .actions {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .cta {
+    padding: var(--space-20) 0;
+    background-attachment: scroll;
+  }
+}
