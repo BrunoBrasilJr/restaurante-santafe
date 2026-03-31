@@ -1,15 +1,20 @@
 import React from 'react';
+import { MapPin, Phone, Mail } from 'lucide-react';
 import styles from './Footer.module.css';
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className={styles.footer}>
       <div className="container">
         <div className={styles.top}>
-          <div className={styles.brand}>
-            <div className={styles.logo}>SANTA <span>FÉ</span></div>
+          <div className={styles.logoArea}>
+            <div className={styles.logo}>
+              SANTA <span>FÉ</span>
+            </div>
             <p className={styles.tagline}>
-              Desde 2011, servindo o melhor da culinária brasileira com o acolhimento que Itu merece.
+              Tradição e sabor caseiro servidos com excelência no coração de Itu.
             </p>
             <div className={styles.socialIcons}>
               <a href="#" className={styles.socialLink} aria-label="Instagram">
@@ -20,36 +25,43 @@ const Footer = () => {
               </a>
             </div>
           </div>
-          
+
           <div className={styles.column}>
             <h4 className={styles.columnTitle}>Navegação</h4>
-            <a href="#inicio">Início</a>
-            <a href="#sobre">Nossa História</a>
-            <a href="#galeria">O Buffet</a>
-            <a href="#contato">Localização</a>
+            <nav className={styles.links}>
+              <a href="#inicio">Início</a>
+              <a href="#sobre">O Restaurante</a>
+              <a href="#galeria">Cardápio</a>
+              <a href="#contato">Unidades</a>
+            </nav>
           </div>
 
           <div className={styles.column}>
-            <h4 className={styles.columnTitle}>Contato em Itu</h4>
-            <div className={styles.contactInfo}>
-              <p>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{color: 'var(--color-accent)'}}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                Rua das Oliveiras, 450 - Centro
-              </p>
-              <p>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{color: 'var(--color-accent)'}}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <h4 className={styles.columnTitle}>Atendimento</h4>
+            <div className={styles.contactList}>
+              <a href="tel:1140227890" className={styles.phonePrimary}>
                 (11) 4022-7890
-              </p>
+              </a>
+              <div className={styles.infoSecondary}>
+                <div className={styles.infoItem}>
+                  <MapPin size={14} className={styles.miniIcon} /> 
+                  <span>Centro, Itu - SP</span>
+                </div>
+                <a href="mailto:contato@santafeitu.com.br" className={styles.infoItem}>
+                  <Mail size={14} className={styles.miniIcon} /> 
+                  <span>contato@santafeitu.com.br</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
         <div className={styles.bottom}>
-          <p>© 2026 Restaurante Santa Fé — Itu/SP. Todos os direitos reservados.</p>
+          <p className={styles.copyright}>&copy; {currentYear} Restaurante Santa Fé</p>
           <div className={styles.legal}>
             <a href="#">Privacidade</a>
-            <span>|</span>
-            <a href="#">Termos de Uso</a>
+            <span className={styles.separator}>/</span>
+            <a href="#">Termos</a>
           </div>
         </div>
       </div>

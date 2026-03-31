@@ -2,45 +2,40 @@
 @import './variables.css';
 
 /* ==========================================================================
-   SCROLLBAR PREMIUM - REMOÇÃO DO FUNDO BRANCO E EFEITO FLUTUANTE
+   1. NOVA SCROLLBAR GLOBAL PREMIUM (TRUQUE DE FLUTUAÇÃO)
    ========================================================================== */
 
 /* Chrome, Edge, Safari e Brave */
 ::-webkit-scrollbar {
-  width: 10px;          /* Largura total sutil */
-  height: 10px;         /* Altura para scroll horizontal */
+  width: 10px;          
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;  /* A MUDANÇA É AQUI: Fundo 100% transparente */
+  background: transparent;  
 }
 
 ::-webkit-scrollbar-thumb {
-  /* Usamos a cor primária com opacidade para ser discreta sobre qualquer fundo */
-  background-color: rgba(139, 58, 42, 0.2); 
-  border-radius: 20px;       /* Barrinha totalmente arredondada */
-  
-  /* TRUQUE SENIOR: O border cria o "espaço" vazio ao redor da barra,
-     fazendo-a parecer mais fina e "flutuante" sem ocupar toda a track. */
+  background-color: rgba(139, 58, 42, 0.3); 
+  border-radius: 100px;
   border: 3px solid transparent; 
-  background-clip: padding-box; /* Garante que o fundo não pinte a borda */
-  
+  background-clip: padding-box; 
   transition: background-color 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(139, 58, 42, 0.6); /* Ganha destaque sutil no hover */
+  background-color: var(--color-primary); 
 }
 
 /* Firefox */
 * {
   scrollbar-width: thin;
-  /* Cor sutil e fundo transparente */
-  scrollbar-color: rgba(139, 58, 42, 0.3) transparent;
+  scrollbar-color: rgba(139, 58, 42, 0.4) transparent;
 }
 
+
 /* ==========================================================================
-   ESTILOS GLOBAIS BASE (Mantidos para integridade do site)
+   2. ESTILOS GLOBAIS BASE (Mantidos para integridade do site)
    ========================================================================== */
 
 *, *::before, *::after {
@@ -52,6 +47,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  -webkit-tap-highlight-color: transparent; 
 }
 
 body {
@@ -61,6 +57,7 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  width: 100%;
 }
 
 img {
@@ -169,11 +166,46 @@ button {
   transform: translateY(-3px);
 }
 
+
+/* ==========================================================================
+   3. AJUSTE DE RESPONSIVIDADE DO BOTÃO WHATSAPP FLUTUANTE
+   ========================================================================== */
+
+.whatsapp-btn-float {
+  width: 60px;
+  height: 60px;
+  bottom: 30px;
+  right: 30px;
+}
+
+@media (max-width: 768px) {
+  .whatsapp-btn-float {
+    width: 50px;       
+    height: 50px;
+    bottom: 90px;      
+    right: 20px;
+  }
+}
+
+@media (max-width: 375px) {
+  .whatsapp-btn-float {
+    width: 45px;
+    height: 45px;
+    bottom: 80px;
+    right: 15px;
+  }
+}
+
+
+/* ==========================================================================
+   4. MEDIA QUERIES GLOBAIS DE PADDING
+   ========================================================================== */
+
 @media (max-width: 768px) {
   .section-title {
     font-size: var(--size-2xl);
   }
   :root {
-    --container-padding: var(--space-5);
+    --container-padding: var(--space-5); 
   }
 }

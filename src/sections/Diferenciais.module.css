@@ -13,55 +13,59 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: var(--space-8);
+  grid-template-columns: repeat(2, 1fr);
+  /* Espaçamento levemente aumentado para elegância */
+  gap: var(--space-16); 
+  max-width: 1080px;
+  margin: 0 auto;
 }
 
 .card {
-  padding: var(--space-12) var(--space-10);
-  background-color: var(--color-bg);
+  padding: var(--space-16) var(--space-12);
+  /* Fundo Branco e Borda Sutil conforme solicitado */
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.04);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-light);
-  transition: all var(--transition-base);
-  position: relative;
+  transition: all 0.3s ease;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  position: relative;
 }
 
 .card:hover {
-  transform: translateY(-12px);
-  box-shadow: var(--shadow-premium);
-  border-color: var(--color-border);
-  background-color: #ffffff;
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+  border-color: var(--color-accent);
 }
 
 .iconCircle {
-  width: 60px;
-  height: 60px;
+  width: 68px;
+  height: 68px;
   background-color: var(--color-bg-alt);
-  border-radius: 18px;
+  border: 1px solid rgba(212, 163, 115, 0.2);
+  border-radius: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--color-primary);
   margin-bottom: var(--space-8);
-  transition: all var(--transition-base);
+  transition: all 0.3s ease;
 }
 
 .card:hover .iconCircle {
   background-color: var(--color-primary);
   color: #fff;
-  transform: scale(1.1) rotate(5deg);
+  border-color: var(--color-primary);
 }
 
 .cardTitle {
   font-family: var(--font-heading);
-  font-size: var(--size-lg);
+  font-size: var(--size-xl);
   color: var(--color-text);
   margin-bottom: var(--space-4);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .cardDescription {
@@ -70,8 +74,24 @@
   line-height: 1.7;
 }
 
+@media (max-width: 992px) {
+  .grid {
+    gap: var(--space-10);
+    padding: 0 var(--space-4);
+  }
+}
+
 @media (max-width: 768px) {
   .section {
     padding: var(--space-20) 0;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  .card {
+    align-items: center;
+    text-align: center;
+    padding: var(--space-12) var(--space-8);
   }
 }

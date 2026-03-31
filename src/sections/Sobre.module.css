@@ -111,12 +111,21 @@
 }
 
 @media (max-width: 992px) {
+  .section {
+    padding: var(--space-20) 0;
+  }
   .grid {
     grid-template-columns: 1fr;
     gap: var(--space-16);
   }
+  .content {
+    text-align: center;
+    align-items: center;
+  }
   .imageLayout {
     flex-direction: column;
+    max-width: 600px;
+    margin: 0 auto;
   }
   .mainImg {
     height: 400px;
@@ -131,5 +140,14 @@
 @media (max-width: 576px) {
   .sideImgContainer {
     flex-direction: column;
+  }
+  .mainImg {
+    height: 300px;
+  }
+  .sideImg {
+    height: 200px;
+  }
+  .expNumber {
+    font-size: var(--size-3xl);
   }
 }

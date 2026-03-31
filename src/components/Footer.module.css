@@ -6,9 +6,14 @@
 
 .top {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: var(--space-16);
-  margin-bottom: var(--space-20);
+  grid-template-columns: 1.5fr 1fr 1.2fr;
+  gap: var(--space-12);
+  margin-bottom: var(--space-16);
+}
+
+.logoArea {
+  display: flex;
+  flex-direction: column;
 }
 
 .logo {
@@ -16,8 +21,9 @@
   font-size: var(--size-xl);
   font-weight: 800;
   color: var(--color-primary);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-4);
   text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .logo span {
@@ -26,10 +32,10 @@
 
 .tagline {
   color: var(--color-text-soft);
-  max-width: 320px;
+  max-width: 300px;
   font-size: var(--size-sm);
   line-height: 1.6;
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-6);
 }
 
 .socialIcons {
@@ -39,91 +45,154 @@
 
 .socialLink {
   color: var(--color-text-soft);
-  background-color: var(--color-bg-alt);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   transition: all var(--transition-fast);
 }
 
 .socialLink:hover {
-  background-color: var(--color-primary);
-  color: #fff;
-  transform: translateY(-3px);
+  color: var(--color-primary);
+  transform: translateY(-2px);
 }
 
 .columnTitle {
-  font-size: var(--size-xs);
+  font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--color-text);
-  margin-bottom: var(--space-8);
+  letter-spacing: 0.12em; /* Refinamento de letter-spacing */
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
   font-weight: 700;
 }
 
-.column {
+.links {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
-.column a {
+.links a {
   color: var(--color-text-soft);
   font-size: var(--size-sm);
   transition: color var(--transition-fast);
 }
 
-.column a:hover {
+.links a:hover {
   color: var(--color-primary);
 }
 
-.contactInfo p {
+.contactList {
   display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.phonePrimary {
+  font-size: var(--size-lg);
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  width: fit-content;
+}
+
+.phonePrimary:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.infoSecondary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3); /* Espaçamento consistente entre itens */
+}
+
+.infoItem {
+  display: flex;
+  align-items: center; /* Alinhamento perfeito ícone + texto */
+  gap: var(--space-2.5);
   color: var(--color-text-soft);
   font-size: var(--size-sm);
-  margin-bottom: var(--space-3);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.infoItem:hover {
+  color: var(--color-primary);
 }
 
 .miniIcon {
   color: var(--color-accent);
+  flex-shrink: 0;
+  display: flex;
 }
 
 .bottom {
-  padding-top: var(--space-10);
+  padding-top: var(--space-8);
   border-top: 1px solid var(--color-border-light);
   display: flex;
   justify-content: space-between;
   align-items: center;
   color: var(--color-text-muted);
-  font-size: var(--size-xs);
+  font-size: 11px;
 }
 
 .legal {
   display: flex;
   gap: var(--space-3);
-  align-items: center;
 }
 
-.legal a:hover {
-  text-decoration: underline;
+.separator {
+  opacity: 0.3;
 }
 
 @media (max-width: 992px) {
   .top {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-10);
+  }
+  .logoArea {
+    grid-column: span 2;
+    align-items: center;
+    text-align: center;
+    margin-bottom: var(--space-4);
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    /* Aumento estratégico do padding-bottom para respiro total do WhatsApp */
+    padding: var(--space-16) 0 120px; 
+  }
+
+  .top {
     grid-template-columns: 1fr;
-    gap: var(--space-12);
+    gap: var(--space-10);
     text-align: center;
   }
-  .tagline, .socialIcons {
-    margin: 0 auto var(--space-8);
+
+  .logoArea {
+    grid-column: span 1;
   }
+
+  .tagline {
+    max-width: 260px;
+    margin: 0 auto var(--space-6);
+  }
+
+  .socialIcons {
+    justify-content: center;
+  }
+
+  .links, .contactList {
+    align-items: center;
+  }
+
+  .infoItem {
+    justify-content: center;
+  }
+
   .bottom {
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-6);
+    text-align: center;
   }
 }

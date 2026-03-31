@@ -72,8 +72,12 @@
 @media (max-width: 576px) {
   .grid {
     grid-template-columns: 1fr;
+    gap: var(--space-4);
   }
   .section {
     padding: var(--space-16) 0;
+  }
+  .imageWrapper {
+    aspect-ratio: 16 / 9; /* Mais confortável no mobile */
   }
 }

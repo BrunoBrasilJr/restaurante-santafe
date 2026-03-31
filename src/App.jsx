@@ -4,7 +4,6 @@ import './styles/global.css';
 
 import Header from './components/Header';
 import Hero from './sections/Hero';
-import Trust from './sections/Trust';
 import Diferenciais from './sections/Diferenciais';
 import Sobre from './sections/Sobre';
 import Galeria from './sections/Galeria';
@@ -19,7 +18,6 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <Trust />
         <Diferenciais />
         <Sobre />
         <Galeria />
